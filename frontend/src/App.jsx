@@ -1,5 +1,7 @@
-import { useState } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import events from "./events";
+import { useEffect, useState } from "react";
+import { Routes, Route, Link, useLocation } from "react-router-dom";
+import Registration from "./pages/Registration";
 import EventDetails from "./pages/EventDetails";
 import "./pages/EventDetails.css";
 import {
@@ -15,43 +17,11 @@ import {
 
 import "./App.css";
 
-function App() {
+function Home({ events }) {
   const [search, setSearch] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const events = [
-    {
-      id: 1,
-      title: "Tech Innovation Summit",
-      category: "Technology",
-      date: "January 15, 2027",
-      location: "Chennai",
-      seats: 120,
-      image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800",
-      color: "blue"
-    },
-    {
-      id: 2,
-      title: "Creative Design Workshop",
-      category: "Workshop",
-      date: "January 20, 2027",
-      location: "Bangalore",
-      seats: 45,
-      image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800",
-      color: "purple"
-    },
-    {
-      id: 3,
-      title: "Startup Connect 2027",
-      category: "Business",
-      date: "January 25, 2027",
-      location: "Coimbatore",
-      seats: 80,
-      image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800",
-      color: "orange"
-    }
-  ];
-
+  
   const filteredEvents = events.filter(function (event) {
     return (
       event.title.toLowerCase().includes(search.toLowerCase()) ||
@@ -202,7 +172,7 @@ function App() {
 
                     <div className="event-bottom">
                       <span>
-                        <Users size={16} /> {event.seats} seats available
+                        <Users size={16} /> {event.remaining == null ? `${event.seats} total seats` : event.remaining === 0 ? "Sold out" : `${event.remaining} seats available`}
                       </span>
 
                       <Link to={`/event/${event.id}`} className="register-button">
@@ -250,6 +220,50 @@ function App() {
       </footer>
 
     </div>
+  );
+}
+
+function App() {
+  const { pathname } = useLocation();
+  const [remaining, setRemaining] = useState(null);
+  const [revision, setRevision] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    let timer;
+    const controller = new AbortController();
+    async function refresh() {
+      try {
+        const response = await fetch("/api/availability", {
+          signal: controller.signal, cache: "no-store"
+        });
+        if (!response.ok) throw new Error("Availability unavailable");
+        const rows = await response.json();
+        if (active) setRemaining(new Map(rows.map(row => [row.id, row.seats])));
+      } catch {
+        if (active) setRemaining(null);
+      } finally {
+        if (active) timer = setTimeout(refresh, 15000);
+      }
+    }
+    refresh();
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [pathname, revision]);
+
+  const listings = events.map(event => ({ ...event, remaining: remaining?.get(event.id) }));
+  return (
+    <Routes>
+      <Route path="/" element={<Home events={listings} />} />
+      <Route path="/event/:id" element={<EventDetails events={listings} />} />
+      <Route path="/register/:id" element={
+        <Registration key={pathname} events={listings} onRefresh={() => setRevision(n => n + 1)} />
+      } />
+      <Route path="*" element={<div className="details-page"><h2>Page not found</h2><Link to="/">Go Home</Link></div>} />
+    </Routes>
   );
 }
 

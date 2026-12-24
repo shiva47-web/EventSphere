@@ -42,14 +42,14 @@ function EventDetails({ events }) {
           <div className="details-info">
             <p><CalendarDays /> {selectedEvent.date}</p>
             <p><MapPin /> {selectedEvent.location}</p>
-            <p><Users /> {selectedEvent.seats} seats available</p>
+            <p><Users /> {selectedEvent.remaining == null ? `${selectedEvent.seats} total seats` : selectedEvent.remaining === 0 ? "Sold out" : `${selectedEvent.remaining} seats available`}</p>
           </div>
 
           <button
-            className="details-register"
+            className="details-register" disabled={selectedEvent.remaining === 0}
             onClick={() => navigate(`/register/${selectedEvent.id}`)}
           >
-            Register for Event
+            {selectedEvent.remaining === 0 ? "Sold out" : "Register for Event"}
           </button>
         </div>
       </div>
