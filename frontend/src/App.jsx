@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { Routes, Route, Link } from "react-router-dom";
-
+import AdminDashboard from "./pages/AdminDashboard";
 import EventDetails from "./pages/EventDetails";
 import Register from "./pages/Register";
-
+import VolunteerDashboard from "./pages/VolunteerDashboard";
 import "./pages/EventDetails.css";
 import "./pages/Register.css";
 import "./App.css";
-
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
 import {
   CalendarDays,
   MapPin,
@@ -377,7 +378,13 @@ function App() {
         path="/register/:id"
         element={<Register events={events} />}
       />
-
+      <Route
+    path="/volunteer"
+    element={<VolunteerDashboard />}
+/>
+<Route path="/admin" element={<AdminDashboard />} />
+<Route path="/login" element={<Login />} />
+<Route path="/signup" element={<Signup />} />
     </Routes>
   );
 }
