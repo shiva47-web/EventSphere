@@ -1,270 +1,274 @@
-import events from "./events";
-import { useEffect, useState } from "react";
-import { Routes, Route, Link, useLocation } from "react-router-dom";
-import Registration from "./pages/Registration";
-import EventDetails from "./pages/EventDetails";
-import "./pages/EventDetails.css";
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
-  CalendarDays,
-  MapPin,
-  Search,
-  ArrowRight,
-  Users,
-  Ticket,
-  Menu,
-  X
-} from "lucide-react";
+  Routes,
+  Route,
+  Link,
+  Navigate,
+  useLocation,
+  useParams,
+} from "react-router-dom";
+import { archived } from "./samples";
+import { api } from "./core";
+import { categories, readFavourites, savedKey } from "./catalog";
+import {
+  Header,
+  Footer,
+  Catalogue,
+  EventDetail,
+  titleFor,
+} from "./pages/Discover";
+import { SampleDetail } from "./pages/Samples";
+import Registration, { MyPasses } from "./pages/Registration";
+import Staff from "./pages/Staff";
+import Account from "./pages/Account";
+import Admin from "./pages/Admin";
 
+import "./features.css";
+import "./pages/accounts.css";
 import "./App.css";
-
-function Home({ events }) {
-  const [search, setSearch] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  
-  const filteredEvents = events.filter(function (event) {
+import "./pages/EventDetails.css";
+// Preserve shared links and filter state, but never filter a campus by city.
+function LegacyLink({ register = false }) {
+  const { slug } = useParams();
+  const { search, hash, state } = useLocation();
+  const query = new URLSearchParams(search);
+  query.delete("city");
+  const pathname = slug
+    ? (register ? "/register/" : "/event/") + encodeURIComponent(slug)
+    : "/";
+  return (
+    <Navigate
+      replace
+      state={state}
+      to={{
+        pathname,
+        search: query.toString(),
+        hash: hash === "#samples" ? "#events" : hash,
+      }}
+    />
+  );
+}
+function EventView({ events, ready, register, refresh, session, ...actions }) {
+  const { id } = useParams();
+  const event = events.find((e) => String(e.id) === id || e.sample === id);
+  if (!event && archived.some((e) => e.slug === id || String(e.eventId) === id))
     return (
-      event.title.toLowerCase().includes(search.toLowerCase()) ||
-      event.category.toLowerCase().includes(search.toLowerCase()) ||
-      event.location.toLowerCase().includes(search.toLowerCase())
-    );
-  });
-
-  function handleSearch(event) {
-    event.preventDefault();
-  }
-
-  return (
-    <div className="app">
-
-      {/* NAVBAR */}
-      <nav className="navbar">
-        <a href="#home" className="logo">
-          <span className="logo-icon">E</span>
-          EventSphere<span className="logo-dot">.</span>
-        </a>
-
-        <button
-          className="menu-button"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <X /> : <Menu />}
-        </button>
-
-        <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
-          <a href="#events" onClick={() => setMenuOpen(false)}>Explore Events</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-        </div>
-
-        <div className="nav-actions">
-          <button className="login-button">Login</button>
-          <button className="signup-button">Get Started</button>
-        </div>
-      </nav>
-
-      {/* HERO SECTION */}
-      <section className="hero" id="home">
-        <div className="hero-content">
-          <div className="hero-tag">
-            <span></span> YOUR NEXT EXPERIENCE STARTS HERE
-          </div>
-
-          <h1>
-            Discover Events.
-            <br />
-            <span>Make Memories.</span>
-          </h1>
-
-          <p>
-            Find exciting events, connect with amazing people,
-            and turn your free time into unforgettable experiences.
-          </p>
-
-          <form className="search-box" onSubmit={handleSearch}>
-            <Search size={21} />
-
-            <input
-              type="text"
-              placeholder="Search events, categories or locations..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
-
-            <button type="submit">Explore</button>
-          </form>
-
-          <div className="hero-stats">
-            <div>
-              <h3>500+</h3>
-              <span>Events hosted</span>
-            </div>
-
-            <div>
-              <h3>10K+</h3>
-              <span>Happy participants</span>
-            </div>
-
-            <div>
-              <h3>50+</h3>
-              <span>Communities</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-image">
-          <img
-            src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1000"
-            alt="People enjoying a live event"
-          />
-
-          <div className="floating-card">
-            <div className="floating-icon">
-              <CalendarDays />
-            </div>
-            <div>
-              <strong>Find your next event</strong>
-              <span>Something exciting awaits!</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* EVENTS SECTION */}
-      <section className="events-section" id="events">
-        <div className="section-heading">
-          <div>
-            <span className="section-label">WHAT'S HAPPENING</span>
-            <h2>Explore Popular Events</h2>
-            <p>Discover experiences worth showing up for.</p>
-          </div>
-
-          <a href="#events" className="view-all">
-            View all events <ArrowRight size={17} />
-          </a>
-        </div>
-
-        <div className="events-grid">
-          {filteredEvents.length > 0 ? (
-            filteredEvents.map(function (event) {
-              return (
-                <div className="event-card" key={event.id}>
-                  <div className="event-image">
-                    <img src={event.image} alt={event.title} />
-                    <span className={`category ${event.color}`}>
-                      {event.category}
-                    </span>
-                  </div>
-
-                  <div className="event-details">
-                    <h3>{event.title}</h3>
-
-                    <div className="event-info">
-                      <CalendarDays size={16} />
-                      <span>{event.date}</span>
-                    </div>
-
-                    <div className="event-info">
-                      <MapPin size={16} />
-                      <span>{event.location}</span>
-                    </div>
-
-                    <div className="event-bottom">
-                      <span>
-                        <Users size={16} /> {event.remaining == null ? `${event.seats} total seats` : event.remaining === 0 ? "Sold out" : `${event.remaining} seats available`}
-                      </span>
-
-                      <Link to={`/event/${event.id}`} className="register-button">
-  View Event <ArrowRight size={15} />
-</Link>
-                    </div>
-                  </div>
-                </div>
-              );
-            })
-          ) : (
-            <p className="no-events">No events found. Try another search.</p>
-          )}
-        </div>
-      </section>
-
-      {/* ABOUT SECTION */}
-      <section className="about-section" id="about">
-        <div className="about-icon">
-          <Ticket size={35} />
-        </div>
-
-        <span className="section-label">ABOUT EVENTSPHERE</span>
-        <h2>One platform. Endless experiences.</h2>
-
+      <main className="wrap narrow">
+        <h1>Registration closed</h1>
         <p>
-          EventSphere makes event management simple.
-          Organisers can manage events, participants can register,
-          and volunteers can verify attendance using digital passes.
+          This event is no longer listed. If you registered earlier, your
+          original pass is still available.
         </p>
-      </section>
-
-      {/* FOOTER */}
-      <footer id="contact">
-        <div className="footer-logo">
-          <span className="logo-icon">E</span>
-          EventSphere<span className="logo-dot">.</span>
+        <div className="actions">
+          <Link className="primary" to="/passes">
+            My passes
+          </Link>
+          <Link className="link" to="/#events">
+            Browse current events
+          </Link>
         </div>
-
-        <p>Bringing people and experiences together.</p>
-
-        <span className="copyright">
-          © 2026 EventSphere. All rights reserved.
-        </span>
-      </footer>
-
-    </div>
+      </main>
+    );
+  if (!event)
+    return (
+      <main className="wrap">
+        <h2>{ready ? "Event not available" : "Loading event…"}</h2>
+        <Link className="link" to="/#events">
+          Back to events
+        </Link>
+      </main>
+    );
+  if (!register && event.sample)
+    return <SampleDetail key={event.id} event={event} {...actions} />;
+  return register ? (
+    <Registration
+      key={event.id}
+      event={event}
+      refresh={refresh}
+      user={session?.user}
+    />
+  ) : (
+    <EventDetail key={id} event={event} actions={actions} />
   );
 }
-
-function App() {
+export default function App() {
   const { pathname } = useLocation();
-  const [remaining, setRemaining] = useState(null);
-  const [revision, setRevision] = useState(0);
-
+  const [session, setSession] = useState(null),
+    [sessionError, setSessionError] = useState("");
+  const authRequest = useRef(null);
+  const onSession = useCallback((s) => {
+    authRequest.current?.abort();
+    setSession(s);
+    setSessionError("");
+  }, []);
   useEffect(() => {
-    let active = true;
-    let timer;
-    const controller = new AbortController();
-    async function refresh() {
-      try {
-        const response = await fetch("/api/availability", {
-          signal: controller.signal, cache: "no-store"
+    if (pathname === "/staff" || pathname === "/staff/") return;
+    const read = () => {
+      if (document.hidden) return;
+      authRequest.current?.abort();
+      const ac = new AbortController();
+      authRequest.current = ac;
+      api("session", undefined, ac.signal)
+        .then((s) => {
+          if (!ac.signal.aborted) {
+            setSession(s);
+            setSessionError("");
+          }
+        })
+        .catch((err) => {
+          if (!ac.signal.aborted) {
+            setSession(null);
+            setSessionError(err.message);
+          }
         });
-        if (!response.ok) throw new Error("Availability unavailable");
-        const rows = await response.json();
-        if (active) setRemaining(new Map(rows.map(row => [row.id, row.seats])));
-      } catch {
-        if (active) setRemaining(null);
-      } finally {
-        if (active) timer = setTimeout(refresh, 15000);
-      }
-    }
-    refresh();
-    return () => {
-      active = false;
-      clearTimeout(timer);
-      controller.abort();
     };
-  }, [pathname, revision]);
-
-  const listings = events.map(event => ({ ...event, remaining: remaining?.get(event.id) }));
+    read();
+    document.addEventListener("visibilitychange", read);
+    window.addEventListener("pageshow", read);
+    return () => {
+      authRequest.current?.abort();
+      document.removeEventListener("visibilitychange", read);
+      window.removeEventListener("pageshow", read);
+    };
+  }, [pathname]);
+  const [events, setEvents] = useState(null),
+    [error, setError] = useState("");
+  const active = useRef(null);
+  const refresh = useCallback(async () => {
+    active.current?.abort();
+    const ac = (active.current = new AbortController());
+    try {
+      const data = await api("events?samples=1", undefined, ac.signal);
+      if (!ac.signal.aborted) {
+        setEvents(data);
+        setError("");
+      }
+    } catch (err) {
+      if (err.name !== "AbortError") setError(err.message);
+    }
+  }, []);
+  const staff = /^\/(staff|admin|account)\/?$/.test(pathname);
+  useEffect(() => {
+    if (staff) return;
+    refresh();
+    const poll = () => {
+      if (!document.hidden) refresh();
+    };
+    const timer = setInterval(poll, 30000);
+    document.addEventListener("visibilitychange", poll);
+    return () => {
+      active.current?.abort();
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", poll);
+    };
+  }, [pathname, staff, refresh]);
+  const [favourites, keep] = useState(readFavourites);
+  const [notice, notify] = useState("");
+  const toastTimer = useRef(null);
+  useEffect(() => {
+    function sync(ev) {
+      if (ev.key === savedKey) keep(readFavourites());
+    }
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("storage", sync);
+      clearTimeout(toastTimer.current);
+    };
+  }, []);
+  function toggleFavourite(event) {
+    const remove = favourites.includes(event.id);
+    const next = remove
+      ? favourites.filter((id) => id !== event.id)
+      : [event.id, ...favourites];
+    keep(next);
+    try {
+      localStorage.setItem(savedKey, JSON.stringify(next));
+      notify(
+        remove ? "Removed from saved events" : "Event saved on this device",
+      );
+    } catch {
+      notify("Browser storage unavailable. Changes last until you reload.");
+    }
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => notify(""), 2300);
+  }
+  useEffect(() => {
+    document.title = titleFor(pathname, events || []) + " · EventSphere";
+  }, [pathname, events]);
+  const props = {
+    events: events || [],
+    ready: !!events,
+    favourites,
+    toggleFavourite,
+  };
+  const detail = { ...props, refresh, session };
+  const auth = { session, onSession, error: sessionError };
   return (
-    <Routes>
-      <Route path="/" element={<Home events={listings} />} />
-      <Route path="/event/:id" element={<EventDetails events={listings} />} />
-      <Route path="/register/:id" element={
-        <Registration key={pathname} events={listings} onRefresh={() => setRevision(n => n + 1)} />
-      } />
-      <Route path="*" element={<div className="details-page"><h2>Page not found</h2><Link to="/">Go Home</Link></div>} />
-    </Routes>
+    <>
+      <Header session={session} favourites={favourites} />
+      {!staff && error && (
+        <p role="alert" className="notice danger">
+          {error}{" "}
+          <button className="link" onClick={refresh}>
+            Retry
+          </button>
+        </p>
+      )}
+      <Routes>
+        <Route path="/" element={<Catalogue {...props} />} />
+        <Route
+          path="/technology"
+          element={<Navigate replace to="/#events" />}
+        />
+        <Route path="/other" element={<Navigate replace to="/#events" />} />
+        <Route path="/events" element={<LegacyLink />} />
+        <Route path="/saved" element={<Catalogue {...props} saved />} />
+        {categories.map((c) => (
+          <Route
+            key={c.slug}
+            path={"/" + c.slug}
+            element={<Catalogue {...props} topic={c} />}
+          />
+        ))}
+        <Route path="/sample/:slug" element={<LegacyLink />} />
+        <Route
+          path="/sample/:slug/register"
+          element={<LegacyLink register />}
+        />
+        <Route path="/event/:id" element={<EventView {...detail} />} />
+        <Route
+          path="/register/:id"
+          element={<EventView {...detail} register />}
+        />
+        <Route
+          path="/passes"
+          element={
+            <MyPasses
+              events={events || []}
+              key={session?.user?.id || "guest"}
+              user={session?.user}
+            />
+          }
+        />
+        <Route path="/staff" element={<Staff onSession={onSession} />} />
+        <Route path="/account" element={<Account {...auth} />} />
+        <Route path="/admin" element={<Admin {...auth} />} />
+        <Route
+          path="*"
+          element={
+            <main className="wrap">
+              <h1>Page not found</h1>
+              <Link to="/">Back to events</Link>
+            </main>
+          }
+        />
+      </Routes>
+      <Footer />
+      {notice && (
+        <div className="toast" role="status">
+          {notice}
+        </div>
+      )}
+    </>
   );
 }
-
-export default App;
