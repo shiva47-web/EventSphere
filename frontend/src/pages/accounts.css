@@ -1,0 +1,340 @@
+.admin-space .section-label,
+.auth-box .section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.auth-box .section-label {
+  margin-bottom: 7px;
+}
+.auth-box details {
+  margin-top: 16px;
+}
+.auth-box summary {
+  font-weight: 650;
+  font-size: 14px;
+  color: var(--forest);
+  cursor: pointer;
+}
+.auth-box .snippet {
+  display: block;
+  border-radius: 10px;
+  font-size: 13px;
+  background: var(--wash);
+  padding: 12px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.auth-more,
+.auth-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px 15px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  margin-top: 19px;
+}
+.auth-foot {
+  border: 0;
+  padding: 0 5px;
+}
+.auth-more a {
+  min-height: 35px;
+}
+.wrap .staff-key-heading,
+.wrap .access-heading {
+  font-size: 18px;
+  margin: 24px 0 2px;
+}
+.wrap .under {
+  margin-top: -13px;
+}
+.wrap .person {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.person > div {
+  min-width: 0;
+}
+.person strong,
+.person small,
+.person h2 {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.person .avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e5eedb;
+  color: #41662f;
+  font-weight: 800;
+}
+.account-card .person {
+  margin: 0 0 25px;
+}
+.account-action {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 0;
+  width: 100%;
+  font-size: 16px;
+  text-align: left;
+  font-weight: 700;
+}
+.account-action svg,
+.event-line svg {
+  color: var(--forest);
+  width: 19px;
+  flex-shrink: 0;
+}
+.account-action svg:last-child {
+  margin-left: auto;
+}
+.account-action:hover,
+.event-line:hover {
+  color: var(--forest);
+}
+.admin-space .metrics {
+  margin-top: 30px;
+}
+.admin-space .metrics div {
+  background: white;
+  border: 1px solid var(--rule);
+  padding: 20px 23px;
+}
+.admin-space .metrics div:last-child {
+  background: #254932;
+  color: #f6faf3;
+}
+.admin-space .metrics b {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.admin-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #d5dece;
+  margin-top: 25px;
+}
+.admin-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--sub);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 14px 6px;
+  margin-bottom: -1px;
+}
+.admin-tabs button[aria-pressed="true"] {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+.directory h2 {
+  margin-bottom: 4px;
+}
+.directory .filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 12px;
+  margin: 15px 0 22px;
+}
+.member,
+.event-line {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.8fr) minmax(0, 1fr) minmax(86px, 0.65fr)
+    125px;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+}
+.member:last-child,
+.event-line:last-child {
+  padding-bottom: 0;
+}
+.member button,
+.member a {
+  justify-self: end;
+  min-height: 37px;
+  padding: 7px 14px;
+}
+.state-label {
+  font-size: 12px;
+  border-radius: 30px;
+  font-weight: 700;
+  padding: 5px 12px;
+  background: #f1f1ef;
+  color: #585d56;
+  justify-self: start;
+}
+.state-label.active {
+  background: #e9f5e6;
+  color: #346123;
+}
+.state-label.invited {
+  background: #fff1d7;
+  color: #7c5313;
+}
+.state-label.expired {
+  background: #fcf0eb;
+  color: #982b1f;
+}
+.admin-dialog {
+  padding: 28px;
+}
+.admin-dialog .key-value {
+  display: block;
+  margin: 14px 0 7px;
+}
+.admin-dialog .key-value ~ .actions {
+  margin-top: 22px;
+}
+.admin-dialog .fields,
+.admin-dialog .notice {
+  margin-top: 12px;
+}
+.admin-dialog .reset-code {
+  justify-self: start;
+  text-align: left;
+}
+.admin-dialog .warn {
+  background: #983b26;
+}
+.directory .pager {
+  margin-top: 24px;
+}
+.overview > .row {
+  margin-bottom: 15px;
+}
+.event-line {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 20px;
+  gap: 26px;
+}
+.event-line .progress-block {
+  font-size: 13px;
+}
+.progress-block .row {
+  gap: 3px;
+}
+.event-line progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  accent-color: var(--forest);
+  margin-top: 8px;
+}
+@media (min-width: 801px) {
+  .navbar .nav-links .mobile {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .admin-space .metrics div {
+    padding: 16px;
+  }
+  .member {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 6px 10px;
+  }
+  .member .person .avatar {
+    display: none;
+  }
+  .member .member-role {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 13px;
+  }
+  .member .state-label {
+    justify-self: end;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .member button,
+  .member a {
+    padding: 5px 10px;
+    min-height: 34px;
+  }
+  .event-line {
+    grid-template-columns: minmax(0, 1fr) 18px;
+    gap: 10px;
+  }
+  .event-line .progress-block {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+@media (max-width: 575px) {
+  .admin-space .metrics {
+    margin-top: 18px;
+  }
+  .admin-space .metrics div {
+    padding: 12px;
+  }
+  .admin-space .metrics b {
+    font-size: 25px;
+  }
+  .admin-tabs {
+    gap: 10px;
+    justify-content: space-between;
+    margin-top: 15px;
+  }
+  .admin-tabs button {
+    padding-inline: 0;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .directory .filters {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .admin-dialog {
+    padding: 18px;
+  }
+  .admin-dialog h2 {
+    font-size: 20px;
+  }
+  .auth-more {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .auth-foot {
+    justify-content: center;
+  }
+}
+@media print {
+  .admin-space,
+  .auth-box,
+  .admin-dialog,
+  .account-card {
+    display: none !important;
+  }
+}
+
+@media (max-width: 440px) {
+  .admin-tabs button svg {
+    display: none;
+  }
+  .admin-tabs {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+}

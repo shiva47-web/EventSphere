@@ -1,0 +1,415 @@
+.sample-section {
+  position: relative;
+}
+.sample-section,
+.sample-card {
+  scroll-margin-top: 88px;
+}
+.sample-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 21px;
+}
+.sample-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(23px, 2vw, 30px);
+  letter-spacing: -0.04em;
+}
+.sample-head h2 span {
+  display: inline-grid;
+  place-items: center;
+  font:
+    700 14px "DM Sans",
+    sans-serif;
+  letter-spacing: 0;
+  min-width: 27px;
+  height: 27px;
+  padding-inline: 7px;
+  color: #d2bbff;
+  border: 1px solid #bf92ff35;
+  background: #a077fe1f;
+  border-radius: 8px;
+}
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 27px);
+}
+.sample-controls {
+  display: none;
+}
+.sample-card {
+  position: relative;
+  border-radius: 19px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: linear-gradient(135deg, #1f1c30, #181722);
+  box-shadow: 0 10px 24px #05010e25;
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.sample-card a {
+  display: block;
+}
+/* Keep the title available to screen readers even when artwork isn't loaded. */
+.sample-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sample-art {
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background: linear-gradient(120deg, #24213d, #15151f);
+}
+.sample-card img,
+.sample-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+}
+.sample-card img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.65, 0.26, 1);
+}
+.sample-card:focus-within {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.sample-card .like,
+.sample-cover .like.large {
+  position: absolute;
+  right: 4%;
+  top: 3.4%;
+  background-color: #0e0c1e9c;
+}
+.sample-card .like.liked,
+.sample-cover .like.liked {
+  background-color: #471d39c9;
+}
+.sample-meta,
+.sample-meta span {
+  display: flex;
+  align-items: center;
+}
+.sample-meta {
+  padding: 16px 5%;
+  gap: clamp(13px, 1.6vw, 24px);
+  color: #e2dfed;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.35;
+  flex-wrap: wrap;
+}
+.sample-meta span {
+  gap: 6px;
+}
+.sample-meta svg {
+  color: #bca3ee;
+}
+.sample-meta > svg {
+  margin-left: auto;
+}
+@media (hover: hover) {
+  .sample-card:hover {
+    transform: translateY(-5px);
+    border-color: #ac80ff99;
+    box-shadow:
+      0 18px 40px #07050fbb,
+      0 0 28px #9154ff22;
+  }
+  .sample-card:hover img {
+    transform: scale(1.025);
+  }
+  .sample-card:hover .sample-meta > svg {
+    color: white;
+  }
+}
+.only-samples .intro-banner {
+  min-height: 193px;
+  padding-block: 26px;
+}
+.only-samples .tools {
+  margin-block: 22px 24px;
+}
+.sample-page .preview-details {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  max-width: 1140px;
+  margin: auto;
+  align-items: center;
+  padding: clamp(18px, 2vw, 28px);
+  gap: clamp(26px, 3.3vw, 52px);
+  background: linear-gradient(125deg, #231d39ee, #171423cc 75%, #161722ff);
+}
+.sample-page {
+  max-width: 1140px;
+}
+.sample-cover {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid #ffffff21;
+  overflow: hidden;
+  box-shadow: 0 12px 25px #05010b38;
+}
+.sample-page .details-content {
+  padding: 18px 12px 18px 0;
+}
+.sample-page .event-meta {
+  gap: 12px 20px;
+}
+.sample-page .event-meta span {
+  font-size: 14px;
+}
+.preview-info {
+  display: grid;
+  gap: 4px;
+  border-left: 3px solid #b389ff;
+  background: linear-gradient(90deg, #925bff14, transparent);
+  color: #c6bfd6;
+  font-size: 14px;
+  padding: 11px 14px;
+}
+.preview-info strong {
+  color: #dbc9ff;
+}
+.sample-page .detail-actions {
+  gap: 13px 16px;
+  align-items: center;
+}
+.sample-page .cta {
+  gap: 9px;
+  align-items: center;
+}
+.sample-page .cta:hover svg {
+  transform: scale(1.08);
+}
+.sample-page .detail-actions .text-link {
+  font-size: 14px;
+  padding-block: 8px;
+}
+@media (max-width: 1000px) {
+  .sample-meta {
+    font-size: 13px;
+    gap: 12px;
+  }
+  .sample-card .like {
+    width: 33px;
+    height: 33px;
+  }
+  .sample-page .details-content > p {
+    margin: 18px 0;
+  }
+  .sample-page .detail-actions {
+    gap: 15px;
+  }
+}
+@media (max-width: 880px) {
+  .sample-meta > svg {
+    display: none;
+  }
+  .sample-meta {
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .sample-meta span {
+    gap: 4px;
+  }
+  .sample-section,
+  .sample-card {
+    scroll-margin-top: 112px;
+  }
+  .sample-page .preview-details {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 22px;
+  }
+  .sample-page .details-content {
+    padding: 6px 0;
+  }
+  .sample-page .details-content h1 {
+    font-size: 32px;
+  }
+  .sample-page .event-meta {
+    gap: 8px;
+  }
+  .sample-page .details-content > p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .sample-page .detail-actions {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 740px) {
+  .sample-page .preview-details {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 500px;
+    margin: auto;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .sample-page .sample-cover {
+    max-width: 370px;
+    align-self: center;
+    width: 100%;
+  }
+  .sample-page .details-content {
+    padding: 9px 4px;
+  }
+  .sample-page .details-content h1 {
+    margin: 8px 0 14px;
+  }
+  .sample-page .text-link {
+    justify-content: center;
+  }
+  .sample-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .sample-row .sample-grid {
+    display: flex;
+    overflow-x: auto;
+    position: relative;
+    gap: 15px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: -8px -4px;
+    padding: 8px 4px;
+    scroll-padding-inline: 4px;
+  }
+  .sample-row .sample-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .sample-row .sample-card {
+    flex: 0 0 min(79%, 306px);
+    scroll-snap-align: start;
+  }
+  .sample-row .sample-meta > svg {
+    display: block;
+  }
+  .sample-row .sample-meta {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+  .sample-row .sample-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    justify-content: center;
+  }
+  .sample-controls button:disabled {
+    opacity: 0.34;
+  }
+  .sample-head {
+    gap: 9px;
+    margin-bottom: 17px;
+    align-items: flex-start;
+  }
+  .sample-head h2 {
+    gap: 9px;
+    font-size: 22px;
+  }
+  .sample-head h2 span {
+    font-size: 12px;
+    min-width: 23px;
+    height: 23px;
+  }
+  .sample-card {
+    border-radius: 16px;
+  }
+  .only-samples .tools {
+    margin: 15px 0 20px;
+  }
+  .only-samples .intro-banner {
+    min-height: 176px;
+  }
+  .sample-library .sample-meta {
+    padding: 10px 8px;
+    font-size: 12px;
+    gap: 5px;
+    justify-content: space-between;
+  }
+  .sample-library .sample-meta svg {
+    display: none;
+  }
+  .sample-library .like {
+    width: 30px;
+    height: 30px;
+    right: 5%;
+    top: 4%;
+  }
+  .sample-library .like svg {
+    width: 16px;
+  }
+}
+@media (max-width: 670px) {
+  .sample-section,
+  .sample-card {
+    scroll-margin-top: -60px;
+  }
+}
+@media (max-width: 385px) {
+  .sample-row .sample-meta {
+    gap: 10px;
+  }
+  .sample-row .sample-meta > svg {
+    display: none;
+  }
+  .sample-head h2 {
+    font-size: 20px;
+  }
+  .sample-library .sample-meta {
+    font-size: 11px;
+  }
+  .sample-page .details-content h1 {
+    font-size: 28px;
+  }
+}
+.single-description {
+  display: none;
+}
+@media (min-width: 671px) {
+  .catalog-page .posters .event-card:only-child {
+    display: grid;
+    grid-column: 1/-1;
+    grid-template-columns: minmax(0, 33%) minmax(0, 1fr);
+    align-items: center;
+  }
+  .catalog-page .event-card:only-child .poster {
+    height: 100%;
+    aspect-ratio: auto;
+    min-height: 168px;
+  }
+  .catalog-page .event-card:only-child .poster img {
+    position: absolute;
+    inset: 0;
+  }
+  .catalog-page .event-card:only-child .card-copy {
+    padding: clamp(19px, 2.2vw, 32px);
+  }
+  .catalog-page .event-card:only-child .card-copy h3 {
+    font-size: clamp(21px, 1.9vw, 27px);
+  }
+  .catalog-page .single-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 11px;
+    color: #c0bdd1;
+    line-height: 1.6;
+    font-size: 14px;
+  }
+}
