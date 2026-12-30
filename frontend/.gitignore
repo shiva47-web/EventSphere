@@ -23,3 +23,13 @@ dist-ssr
 *.sln
 *.sw?
 registrations.sqlite*
+
+
+.wrangler/
+.dev.vars*
+backups/
+*.sqlite*
+*.db*
+.env*
+test-results/
+playwright-report/
