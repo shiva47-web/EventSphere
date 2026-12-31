@@ -1,10 +1,16 @@
 # EventSphere campus events
 
-[EventSphere](https://eventsphere-campus.pages.dev/) runs on Cloudflare Pages and the existing D1 database. This package contains source, tests, installation SQL and a built Pages ZIP. No production accounts, registration details, QR passes or credentials are included. Only the **inner EventSphere-Pages.zip** is a website upload.
+[EventSphere](https://eventsphere-campus.pages.dev/) runs on Cloudflare Pages and the existing D1 database. This package contains source, tests, installation SQL and a built Pages ZIP. No production accounts, registration details, QR passes or credentials are included. The deployable package is [EventSphere-Pages.zip](EventSphere-Pages.zip) at the repository root.
 
 ## Website update for the live campus site
 
-This release uses the existing account-enabled site and **requires no database migration**. Keep the current **DB** binding on the **eventsphere-campus** Pages project. For a direct upload, extract this outer archive, choose **Create deployment → Production**, and upload only **EventSphere-Pages.zip**. Verify the live home page and a category link after publishing. Keep the preceding Pages deployment for rollback. No registration, pass, attendance or user record needs to be edited or reissued. Do not run the installation SQL for this update.
+The Cobalt Blue and Bootstrap update **requires no database migration**. Keep the existing **DB** binding on the **eventsphere-campus** Cloudflare Pages project. For a direct upload, select **Create deployment → Production** and upload **EventSphere-Pages.zip** from this repository. Verify the homepage and a category link after publishing. Keep the preceding Pages deployment for rollback. Existing registrations, QR passes, attendance records and user accounts stay in D1. Skip the installation SQL on the live project.
+
+## Frontend design
+
+- [Cobalt Blue](frontend/src/cobalt.css) supplies the screen colours. The entry pass keeps its high-contrast print styles.
+- [Bootstrap 5.3.8](frontend/src/bootstrap.scss) is compiled locally with Sass. The site uses form controls, responsive tables, accessible labels and layout utilities. React handles navigation and interactions.
+- [Discover](frontend/src/pages/Discover.jsx) and [Samples](frontend/src/pages/Samples.jsx) use unordered lists for categories and event cards, ordered lists for the featured slides and registration steps, and description lists for event details. [Registration](frontend/src/pages/Registration.jsx) uses a description list for pass details. List markers are hidden to keep the original layout.
 
 ## Finding campus events
 
@@ -17,7 +23,7 @@ This release uses the existing account-enabled site and **requires no database m
 
 ## Implementation and preservation
 
-This seven-category update builds on deployment **e12d05f3**. The posters, header and footer use Logo 02 (Admit). All photos are self-hosted and illustrate the activities. They do not show the actual campus events. See [photo credits](frontend/public/photo-credits.txt) for photographer names and links. All seven categories have their own banner image.
+The posters, header and footer use Logo 02 (Admit). All photos are self-hosted and illustrate the activities. They do not show the actual campus events. See [photo credits](frontend/public/photo-credits.txt) for photographer names and links. All seven categories have their own banner image.
 
 A scheduled poster is shown only while its title, venue and date match the printed information. If a scheduled event changes, update its JPEG and print metadata in **frontend/src/pages/Discover.jsx**. The website falls back to a landscape photo when the printed details no longer match.
 
