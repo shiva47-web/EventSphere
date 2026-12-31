@@ -45,6 +45,7 @@ await writeFile(
   JSON.stringify({ version: 1, include: ["/api/*"], exclude: [] }) + "\n",
 );
 const packages = [
+  "bootstrap",
   "@fontsource-variable/manrope",
   "@fontsource-variable/dm-sans",
   "jsqr",
