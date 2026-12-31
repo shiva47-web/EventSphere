@@ -235,8 +235,6 @@
   gap: 3px;
 }
 .event-line progress {
-  display: block;
-  width: 100%;
   height: 8px;
   accent-color: var(--forest);
   margin-top: 8px;

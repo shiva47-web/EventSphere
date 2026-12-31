@@ -145,7 +145,7 @@ export default function Scanner({ event, onEntry, onExpired }) {
         {scanning ? "Stop camera" : "Scan QR code"}
       </button>
       <form
-        className="fields"
+        className="fields d-grid"
         onSubmit={(ev) => {
           ev.preventDefault();
           check(id);

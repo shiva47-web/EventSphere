@@ -243,8 +243,8 @@ dialog {
 .pass .section-label {
   color: #6135a1;
 }
-.wrap .pass header p,
-.pass header p,
+.wrap .pass header .pass-details,
+.pass header .pass-details,
 .pass small {
   color: #555160;
 }

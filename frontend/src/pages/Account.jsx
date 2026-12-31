@@ -66,11 +66,18 @@ export function IdentityFields() {
     <>
       <label>
         Full name
-        <input name="name" required autoComplete="name" maxLength={80} />
+        <input
+          className="form-control"
+          name="name"
+          required
+          autoComplete="name"
+          maxLength={80}
+        />
       </label>
       <label>
         Username
         <input
+          className="form-control"
           name="username"
           required
           minLength={3}
@@ -183,11 +190,12 @@ export function AuthForm({ mode = "login", onSession, user, after }) {
           </code>
         </details>
       )}
-      <form className="fields" onSubmit={submit}>
+      <form className="fields d-grid" onSubmit={submit}>
         {(accept || setup) && (
           <label>
             {setup ? "Owner setup code" : "Invitation code"}
             <input
+              className="form-control"
               type="password"
               name="code"
               autoComplete="off"
@@ -201,6 +209,7 @@ export function AuthForm({ mode = "login", onSession, user, after }) {
           <label>
             Username
             <input
+              className="form-control"
               name="username"
               autoComplete="username"
               required
@@ -220,6 +229,7 @@ export function AuthForm({ mode = "login", onSession, user, after }) {
             <label>
               Current password
               <input
+                className="form-control"
                 name="current"
                 type="password"
                 autoComplete="current-password"
@@ -233,6 +243,7 @@ export function AuthForm({ mode = "login", onSession, user, after }) {
         <label>
           {login ? "Password" : "New password"}
           <input
+            className="form-control"
             type={visible ? "text" : "password"}
             name="password"
             autoComplete={login ? "current-password" : "new-password"}
@@ -249,6 +260,7 @@ export function AuthForm({ mode = "login", onSession, user, after }) {
             <label>
               Confirm password
               <input
+                className="form-control"
                 type={visible ? "text" : "password"}
                 name="confirm"
                 autoComplete="new-password"
@@ -258,7 +270,7 @@ export function AuthForm({ mode = "login", onSession, user, after }) {
             </label>
           </>
         )}
-        <label className="inline">
+        <label className="inline d-flex align-items-center">
           <input
             type="checkbox"
             checked={visible}

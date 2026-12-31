@@ -195,7 +195,7 @@ function SignIn({ pending, onLogin, message }) {
           </Link>
         </div>
         {!pending && <h2 className="staff-key-heading">Use a shared key</h2>}
-        <form className="fields" key={String(pending)} onSubmit={submit}>
+        <form className="fields d-grid" key={String(pending)} onSubmit={submit}>
           {pending ? (
             <label>
               Activation code
@@ -310,7 +310,7 @@ function Create({ cancel, done, onExpired }) {
     <section className="panel form-panel">
       <h2>Create event</h2>
       <p>All times use India Standard Time.</p>
-      <form className="fields" onSubmit={submit}>
+      <form className="fields d-grid" onSubmit={submit}>
         <label>
           Event title
           <input name="title" required maxLength={100} />
@@ -443,8 +443,8 @@ function Roster({ event, revision, onExpired }) {
           {error}
         </p>
       )}
-      <div className="scroll">
-        <table>
+      <div className="scroll table-responsive">
+        <table className="w-100">
           <thead>
             <tr>
               <th>Name</th>

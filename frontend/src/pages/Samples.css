@@ -57,15 +57,6 @@
 .sample-card a {
   display: block;
 }
-/* Keep the title available to screen readers even when artwork isn't loaded. */
-.sample-name {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 .sample-art {
   overflow: hidden;
   aspect-ratio: 4/5;
@@ -166,7 +157,7 @@
 .sample-page .event-meta {
   gap: 12px 20px;
 }
-.sample-page .event-meta span {
+.sample-page .event-meta dd {
   font-size: 14px;
 }
 .preview-info {
@@ -291,7 +282,7 @@
   .sample-row .sample-grid::-webkit-scrollbar {
     display: none;
   }
-  .sample-row .sample-card {
+  .sample-row .sample-grid > li {
     flex: 0 0 min(79%, 306px);
     scroll-snap-align: start;
   }
@@ -381,25 +372,27 @@
   display: none;
 }
 @media (min-width: 671px) {
-  .catalog-page .posters .event-card:only-child {
-    display: grid;
+  .catalog-page .posters > .scheduled-item:only-child {
     grid-column: 1/-1;
+  }
+  .catalog-page .posters > li:only-child .event-card {
+    display: grid;
     grid-template-columns: minmax(0, 33%) minmax(0, 1fr);
     align-items: center;
   }
-  .catalog-page .event-card:only-child .poster {
+  .catalog-page .posters > li:only-child .event-card .poster {
     height: 100%;
     aspect-ratio: auto;
     min-height: 168px;
   }
-  .catalog-page .event-card:only-child .poster img {
+  .catalog-page .posters > li:only-child .event-card .poster img {
     position: absolute;
     inset: 0;
   }
-  .catalog-page .event-card:only-child .card-copy {
+  .catalog-page .posters > li:only-child .event-card .card-copy {
     padding: clamp(19px, 2.2vw, 32px);
   }
-  .catalog-page .event-card:only-child .card-copy h3 {
+  .catalog-page .posters > li:only-child .event-card .card-copy h3 {
     font-size: clamp(21px, 1.9vw, 27px);
   }
   .catalog-page .single-description {

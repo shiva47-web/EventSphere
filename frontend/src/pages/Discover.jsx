@@ -317,9 +317,11 @@ export function Header({ session, favourites }) {
   );
   const menuLinks = (list) =>
     list.map(([path, name]) => (
-      <NavLink key={path} to={path} end onClick={() => setMenu("")}>
-        {name}
-      </NavLink>
+      <li key={path}>
+        <NavLink to={path} end onClick={() => setMenu("")}>
+          {name}
+        </NavLink>
+      </li>
     ));
   return (
     <header className={"masthead" + (!browse ? " compact" : "")}>
@@ -359,7 +361,13 @@ export function Header({ session, favourites }) {
             {user}
             {stored}
             {staff}
-            {menuLinks(allLinks)}
+            <ul
+              className="list-unstyled"
+              role="list"
+              aria-label="Event categories"
+            >
+              {menuLinks(allLinks)}
+            </ul>
             <Link to="/admin">Administrator</Link>
           </nav>
         )}
@@ -367,24 +375,38 @@ export function Header({ session, favourites }) {
       {browse && (
         <div className="navline">
           <div className="shell navrow">
-            <nav ref={navRef} className="topics" aria-label="Event categories">
-              {menuLinks(allLinks.slice(0, 5))}
-              <button
-                type="button"
-                className={
-                  "extra" + (categories.indexOf(active) >= 4 ? " selected" : "")
-                }
-                onClick={(e) => toggle("more", e)}
-                aria-expanded={menu === "more"}
-                data-nav-popup
+            <nav className="category-nav" aria-label="Event categories">
+              <ul
+                ref={navRef}
+                className="topics list-unstyled d-flex align-items-center"
+                role="list"
               >
-                More <ChevronDown size={15} />
-              </button>
+                {menuLinks(allLinks.slice(0, 5))}
+                <li>
+                  <button
+                    type="button"
+                    className={
+                      "extra" +
+                      (categories.indexOf(active) >= 4 ? " selected" : "")
+                    }
+                    onClick={(e) => toggle("more", e)}
+                    aria-expanded={menu === "more"}
+                    data-nav-popup
+                  >
+                    More <ChevronDown size={15} />
+                  </button>
+                </li>
+              </ul>
             </nav>
             {menu === "more" && (
-              <div className="pop more" data-nav-popup>
+              <ul
+                className="pop more list-unstyled"
+                role="list"
+                aria-label="More categories"
+                data-nav-popup
+              >
                 {menuLinks(allLinks.slice(5))}
-              </div>
+              </ul>
             )}
             <div className="quick-links">
               {stored}
@@ -412,10 +434,17 @@ export function Footer() {
           </nav>
         </div>
         {pathname === "/" && (
-          <p className="pass-help" id="about">
-            Register with your name and email, then show your QR pass at
-            check-in. Lost your pass? Contact the event organiser.
-          </p>
+          <div className="pass-help" id="about">
+            <ol
+              className="list-unstyled d-inline"
+              role="list"
+              aria-label="Registration and check-in"
+            >
+              <li className="d-inline">Register with your name and email,</li>{" "}
+              <li className="d-inline">then show your QR pass at check-in.</li>
+            </ol>{" "}
+            Lost your pass? Contact the event organiser.
+          </div>
         )}
         <div className="legal">
           <span>© {new Date().getFullYear()} EventSphere</span>
@@ -428,18 +457,21 @@ export function Footer() {
 function EventMeta({ event: e }) {
   const time = atTime(e);
   return (
-    <div className="event-meta">
-      <span>
+    <dl className="event-meta d-flex align-items-center flex-wrap">
+      <dt className="visually-hidden">Date and time</dt>
+      <dd>
         <CalendarDays size={18} />
         {heroDate(e)}
         {time ? " · " + time : ""}
-      </span>
-      <i />
-      <span>
+      </dd>
+      <dt className="venue-label">
+        <span className="visually-hidden">Venue</span>
+      </dt>
+      <dd>
         <MapPin size={18} />
         {e.location}
-      </span>
-    </div>
+      </dd>
+    </dl>
   );
 }
 function Spotlight({ items, actions }) {
@@ -494,19 +526,24 @@ function Spotlight({ items, actions }) {
       </div>
       {items.length > 1 && (
         <>
-          <div className="steps">
+          <ol
+            className="steps list-unstyled"
+            role="list"
+            aria-label="Featured event slides"
+          >
             {items.map((v, index) => (
-              <button
-                key={v.id}
-                aria-label={"Feature " + v.title}
-                className={index === i ? "current" : ""}
-                aria-pressed={index === i}
-                onClick={() => select(v.id)}
-              >
-                <span />
-              </button>
+              <li key={v.id}>
+                <button
+                  aria-label={"Feature " + v.title}
+                  className={index === i ? "current" : ""}
+                  aria-pressed={index === i}
+                  onClick={() => select(v.id)}
+                >
+                  <span />
+                </button>
+              </li>
             ))}
-          </div>
+          </ol>
           <div className="slide-controls">
             <button
               className="glass"
@@ -531,60 +568,67 @@ function Spotlight({ items, actions }) {
 function Cards({ items, actions }) {
   const { pathname, search } = useLocation();
   return (
-    <div
+    <ul
+      role="list"
+      aria-label="Events"
       className={
         items.some((e) => e.sample)
-          ? "posters mixed-gallery sample-library"
-          : "posters"
+          ? "posters list-unstyled d-grid mixed-gallery sample-library"
+          : "posters list-unstyled d-grid"
       }
     >
-      {items.map((e) =>
-        e.sample ? (
-          <PosterCard key={e.id} s={e} actions={actions} />
-        ) : (
-          <article id={"listing-" + e.id} key={e.id} className="event-card">
-            <div className="poster">
-              <img src={cover(e)} alt="" loading="lazy" />
-              <time className="date-tile">
-                <b>{onDate(e, { day: "2-digit" })}</b>
-                {onDate(e, { month: "short" })}
-              </time>
-              <Like event={e} {...actions} />
-              <div className="type-badge">{e.category}</div>
-            </div>
-            <div className="card-copy">
-              <h3>
-                <Link
-                  to={"/event/" + e.id}
-                  aria-label={"View Event – " + e.title}
-                  state={{ back: pathname + search + "#listing-" + e.id }}
-                >
-                  {e.title}
-                  <ArrowUpRight size={19} />
-                </Link>
-              </h3>
-              <span>
-                <MapPin size={16} />
-                {e.location}
-              </span>
-              {items.length === 1 && (
-                <p className="single-description">{e.description}</p>
-              )}
-              <div className="card-status">
-                <span>
-                  <CalendarDays size={15} />
-                  {heroDate(e)}
-                  {atTime(e) ? " · " + atTime(e) : ""}
-                </span>
-                <span className={state(e) ? "closed" : "seats"}>
-                  {seats(e)}
-                </span>
+      {items.map((e) => (
+        <li
+          key={e.id}
+          className={e.sample ? "d-grid" : "scheduled-item d-grid"}
+        >
+          {e.sample ? (
+            <PosterCard s={e} actions={actions} />
+          ) : (
+            <article id={"listing-" + e.id} className="event-card">
+              <div className="poster">
+                <img src={cover(e)} alt="" loading="lazy" />
+                <time className="date-tile">
+                  <b>{onDate(e, { day: "2-digit" })}</b>
+                  {onDate(e, { month: "short" })}
+                </time>
+                <Like event={e} {...actions} />
+                <div className="type-badge">{e.category}</div>
               </div>
-            </div>
-          </article>
-        ),
-      )}
-    </div>
+              <div className="card-copy">
+                <h3>
+                  <Link
+                    to={"/event/" + e.id}
+                    aria-label={"View Event – " + e.title}
+                    state={{ back: pathname + search + "#listing-" + e.id }}
+                  >
+                    {e.title}
+                    <ArrowUpRight size={19} />
+                  </Link>
+                </h3>
+                <span>
+                  <MapPin size={16} />
+                  {e.location}
+                </span>
+                {items.length === 1 && (
+                  <p className="single-description">{e.description}</p>
+                )}
+                <div className="card-status">
+                  <span>
+                    <CalendarDays size={15} />
+                    {heroDate(e)}
+                    {atTime(e) ? " · " + atTime(e) : ""}
+                  </span>
+                  <span className={state(e) ? "closed" : "seats"}>
+                    {seats(e)}
+                  </span>
+                </div>
+              </div>
+            </article>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
 function Loading() {

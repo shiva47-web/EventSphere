@@ -32,7 +32,7 @@ export function PosterCard({ s, actions }) {
         state={{ back: pathname + search + "#preview-" + s.slug }}
         aria-label={"View " + s.title + " · " + s.category.toLowerCase()}
       >
-        <h3 className="sample-name">{s.title}</h3>
+        <h3 className="visually-hidden">{s.title}</h3>
         <div className="sample-art">
           <img
             src={poster(s, "webp")}
@@ -86,11 +86,18 @@ function SampleStrip({ items, actions }) {
   }
   return (
     <>
-      <div className="sample-grid" ref={row}>
+      <ul
+        className="sample-grid list-unstyled"
+        role="list"
+        aria-label="Campus events"
+        ref={row}
+      >
         {items.map((s) => (
-          <PosterCard key={s.id} s={s} actions={actions} />
+          <li className="d-grid" key={s.id}>
+            <PosterCard s={s} actions={actions} />
+          </li>
         ))}
-      </div>
+      </ul>
       {items.length > 1 && items.length <= 3 && (
         <div className="sample-controls">
           <button
@@ -178,16 +185,18 @@ export function SampleDetail({ favourites, toggleFavourite, event }) {
             {category.label} <ArrowUpRight size={15} />
           </Link>
           <h1>{s.title}</h1>
-          <div className="event-meta">
-            <span>
+          <dl className="event-meta d-flex align-items-center flex-wrap">
+            <dt className="visually-hidden">Venue</dt>
+            <dd>
               <MapPin size={17} />
               {event.location}
-            </span>
-            <span>
+            </dd>
+            <dt className="visually-hidden">Duration</dt>
+            <dd>
               <Clock3 size={17} />
               {s.duration}
-            </span>
-          </div>
+            </dd>
+          </dl>
           <p>{s.description}</p>
           <div className="preview-info">
             <strong>{seats(event)}</strong>

@@ -166,7 +166,7 @@ function EditUser({ edit, close, committed, expired }) {
           </div>
         </>
       ) : (
-        <form className="fields" onSubmit={save}>
+        <form className="fields d-grid" onSubmit={save}>
           {retire ? (
             <>
               <p>
@@ -174,7 +174,7 @@ function EditUser({ edit, close, committed, expired }) {
                 older staff sessions. Check that your organisers and volunteers
                 can sign in individually first.
               </p>
-              <label className="inline">
+              <label className="inline d-flex align-items-center">
                 <input type="checkbox" required />
                 I’m ready to retire both shared keys permanently.
               </label>
@@ -215,7 +215,7 @@ function EditUser({ edit, close, committed, expired }) {
                   </small>
                   {!creating && (
                     <>
-                      <label className="inline">
+                      <label className="inline d-flex align-items-center">
                         <input
                           type="checkbox"
                           checked={enabled}
@@ -313,6 +313,7 @@ function Overview({ events }) {
               <strong>{e.attended} checked in</strong>
             </div>
             <progress
+              className="d-block w-100"
               value={e.booked}
               max={e.capacity}
               aria-label={e.title + " registrations"}

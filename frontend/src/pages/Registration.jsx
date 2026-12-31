@@ -17,10 +17,17 @@ export function Pass({ pass, event }) {
       <header>
         <span className="section-label">EVENTSPHERE · ENTRY PASS</span>
         <h2>{event?.title || pass.title}</h2>
-        <p>
-          {event ? timing(event) : pass.event < 0 ? timing(pass) : pass.date} ·{" "}
-          {venue}
-        </p>
+        <dl className="pass-details">
+          <dt className="visually-hidden">Date and time</dt>
+          <dd className="d-inline">
+            {event ? timing(event) : pass.event < 0 ? timing(pass) : pass.date}
+          </dd>
+          <dt className="visually-hidden">Venue</dt>
+          <dd className="d-inline">
+            <span aria-hidden="true"> · </span>
+            {venue}
+          </dd>
+        </dl>
       </header>
       <section>
         <strong>{pass.name}</strong>
@@ -156,10 +163,11 @@ export function MyPasses({ events, user }) {
                     Use the email from your registration and the ID below your
                     QR code. A pass can belong to one account.
                   </p>
-                  <form className="fields" onSubmit={link}>
+                  <form className="fields d-grid" onSubmit={link}>
                     <label>
                       Registration email
                       <input
+                        className="form-control"
                         name="email"
                         type="email"
                         required
@@ -169,6 +177,7 @@ export function MyPasses({ events, user }) {
                     <label>
                       Registration ID
                       <input
+                        className="form-control"
                         name="id"
                         autoComplete="off"
                         required
@@ -299,10 +308,11 @@ export default function Registration({ event, refresh, user }) {
             </p>
           )}
           {!state(event) && (
-            <form className="fields" onSubmit={register}>
+            <form className="fields d-grid" onSubmit={register}>
               <label>
                 Name
                 <input
+                  className="form-control"
                   required
                   name="name"
                   defaultValue={user?.name || ""}
@@ -313,6 +323,7 @@ export default function Registration({ event, refresh, user }) {
               <label>
                 Email
                 <input
+                  className="form-control"
                   required
                   name="email"
                   type="email"
@@ -326,12 +337,12 @@ export default function Registration({ event, refresh, user }) {
                 using your pass.
               </small>
               {user && (
-                <label className="inline">
+                <label className="inline d-flex align-items-center">
                   <input type="checkbox" name="account" defaultChecked /> Save
                   to my account (@{user.username})
                 </label>
               )}
-              <label className="inline">
+              <label className="inline d-flex align-items-center">
                 <input
                   key={user?.id || "guest"}
                   type="checkbox"
