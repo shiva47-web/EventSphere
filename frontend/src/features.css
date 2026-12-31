@@ -42,7 +42,8 @@
   font-size: 23px;
   letter-spacing: -0.6px;
 }
-.wrap p {
+.wrap p,
+.wrap .pass-details {
   font-size: 15px;
   color: var(--sub);
   margin: 0.5em 0;
@@ -134,15 +135,12 @@ select.filter {
   min-width: 0;
 }
 .fields {
-  display: grid;
   gap: 18px;
   margin-top: 22px;
   grid-template-columns: minmax(0, 1fr);
 }
 .wrap label.inline {
-  display: flex;
   gap: 10px;
-  align-items: center;
   font-weight: 450;
 }
 .inline input {
@@ -287,11 +285,9 @@ select.filter {
   margin: 24px 0 8px;
 }
 .scroll {
-  overflow: auto;
   margin-top: 22px;
 }
 table {
-  width: 100%;
   border-collapse: collapse;
   text-align: left;
   font-size: 14px;

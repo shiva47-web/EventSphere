@@ -1,0 +1,43 @@
+// Import only the Bootstrap components used by EventSphere. Bootstrap's
+// global Reboot, grid rows and JavaScript would clash with the existing UI.
+@use "sass:map";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+/*! Bootstrap v5.3.8 | Copyright The Bootstrap Authors | MIT | See THIRD-PARTY.txt */
+@layer bootstrap {
+  @import "bootstrap/scss/forms/form-control";
+  @import "bootstrap/scss/tables";
+  @import "bootstrap/scss/helpers/visually-hidden";
+
+  .list-unstyled {
+    @include list-unstyled();
+  }
+
+  // Keep EventSphere's font metrics in the compact registration forms.
+  .form-control {
+    line-height: inherit;
+  }
+
+  // Only compile the layout and sizing utilities the app needs.
+  $used: ();
+  @each $name in "display", "width", "align-items", "flex-wrap" {
+    $used: map.set(
+      $used,
+      $name,
+      map.merge(
+        map.get($utilities, $name),
+        (
+          responsive: false,
+          print: false,
+        )
+      )
+    );
+  }
+  $utilities: $used;
+  @import "bootstrap/scss/utilities/api";
+}

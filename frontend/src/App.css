@@ -83,7 +83,7 @@ small,
 strong,
 p,
 .card-copy span,
-.event-meta span,
+.event-meta dd,
 .pop button,
 .pass-list span {
   overflow-wrap: anywhere;
@@ -103,7 +103,6 @@ p,
 }
 .topbar,
 .navrow,
-.topics,
 .quick-links,
 .actions-top,
 .brand,
@@ -116,8 +115,7 @@ p,
 .quick-links a,
 .cta-row,
 .feature-tag,
-.event-meta,
-.event-meta span,
+.event-meta dd,
 .cta,
 .slide-controls,
 .steps,
@@ -313,6 +311,9 @@ p,
   justify-content: space-between;
   gap: 20px;
 }
+.category-nav {
+  min-width: 0;
+}
 .topics,
 .quick-links {
   gap: clamp(22px, 2.45vw, 40px);
@@ -496,17 +497,16 @@ p,
   max-width: 16em;
 }
 .event-meta,
-.event-meta span {
+.event-meta dd {
   gap: 9px;
   color: #eeebf8;
   font-size: clamp(14px, 1.1vw, 16px);
   font-weight: 520;
 }
 .event-meta {
-  flex-wrap: wrap;
   gap: 10px 16px;
 }
-.event-meta i {
+.event-meta .venue-label {
   background: #e1d6fd54;
   height: 15px;
   width: 1px;
@@ -634,8 +634,12 @@ p,
 .text-link:hover {
   color: #dac6ff;
 }
+.posters > li,
+.sample-grid > li {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
 .posters {
-  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 1.75vw, 28px);
 }
@@ -1095,8 +1099,11 @@ select option {
   .quick-links {
     display: none;
   }
+  .category-nav,
   .topics {
     width: 100%;
+  }
+  .topics {
     justify-content: space-between;
     overflow-x: auto;
     scrollbar-width: none;
@@ -1272,11 +1279,11 @@ select option {
     height: 13px;
   }
   .event-meta,
-  .event-meta span {
+  .event-meta dd {
     font-size: 13px;
     gap: 7px;
   }
-  .event-meta i {
+  .event-meta .venue-label {
     margin: 0 3px;
     height: 11px;
   }
@@ -1428,7 +1435,7 @@ select option {
     height: 34px;
   }
   .event-meta,
-  .event-meta span {
+  .event-meta dd {
     font-size: 12px;
     gap: 6px;
   }
@@ -1535,7 +1542,7 @@ select option {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
-  .mixed-gallery .event-card {
+  .mixed-gallery .scheduled-item {
     grid-column: 1/-1;
   }
   .mixed-gallery .poster {

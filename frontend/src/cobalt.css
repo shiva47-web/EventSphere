@@ -1,0 +1,512 @@
+/* Cobalt Blue. The printed ticket and QR keep their original print rules. */
+@media screen {
+  :root {
+    color-scheme: light;
+    --ink: #081c46;
+    --sub: #465b7e;
+    --base: #f3f7ff;
+    --accent: #194fdb;
+    --forest: var(--accent);
+    --line: #d1ddf2;
+    --rule: var(--line);
+    --pane: #fff;
+    --wash: #f5f8ff;
+    --ice: #e2edff;
+    --soft: #cfdeff;
+    --deep: #0f389e;
+    --success: #087653;
+    --cta: linear-gradient(110deg, #2465fa, #183fcc);
+    --lift: 0 16px 42px #081c4610;
+  }
+  body {
+    background: var(--base);
+    color: var(--ink);
+  }
+  #root {
+    background:
+      radial-gradient(ellipse 65% 625px at 16% 6%, #658fff1e, transparent 80%),
+      radial-gradient(ellipse 60% 670px at 101% 12%, #77c2ff20, transparent 70%);
+  }
+  #root::before {
+    background: none;
+  }
+  :focus-visible {
+    outline-color: var(--accent);
+  }
+  .masthead {
+    background: #fffffffa;
+    border-color: var(--line);
+  }
+  .brand img {
+    filter: invert(1) hue-rotate(180deg) brightness(0.55);
+  }
+  @supports (mask-image: linear-gradient(black, black)) or
+    (-webkit-mask-image: linear-gradient(black, black)) {
+    .brand {
+      position: relative;
+    }
+    .brand img {
+      opacity: 0;
+      filter: none;
+    }
+    .brand::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 -3px;
+      background: linear-gradient(
+        90deg,
+        var(--accent) 22%,
+        var(--ink) 22% 56.8%,
+        var(--accent) 56.8%
+      );
+      -webkit-mask: url("./branding/eventsphere-admit.png") center/100% 100%
+        no-repeat;
+      mask: url("./branding/eventsphere-admit.png") center/100% 100% no-repeat;
+      transition: transform 0.25s ease;
+    }
+    .brand:hover::after {
+      transform: translateY(-1px);
+    }
+  }
+
+  /* Header, search, menus and filters */
+  .navline,
+  .finder,
+  .finder kbd,
+  .open-only,
+  .picker select {
+    border-color: var(--line);
+  }
+  .finder,
+  .picker select,
+  .open-only {
+    background: var(--wash);
+    color: var(--ink);
+  }
+  .finder input,
+  .passes-link,
+  .discover-all,
+  .drawer-trigger,
+  .filters-row,
+  .sort select {
+    color: var(--ink);
+  }
+  .finder input::placeholder,
+  .finder,
+  .finder svg,
+  .topics,
+  .quick-links,
+  .sort,
+  .extra svg,
+  .picker svg,
+  .card-copy span,
+  .card-copy h3 svg,
+  .card-copy svg {
+    color: var(--sub);
+  }
+  .finder:hover,
+  .picker:hover select,
+  .open-only:hover {
+    border-color: #91afea;
+  }
+  .finder:focus-within {
+    background: white;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px #2465fa18;
+  }
+  .sort select {
+    background: transparent;
+    border-color: transparent;
+  }
+  select option {
+    background: var(--pane);
+    color: var(--ink);
+  }
+  .open-only[aria-pressed="true"] {
+    background: var(--ice);
+    border-color: #85a6ef;
+    color: var(--deep);
+  }
+  .topics a.active,
+  .topics .extra.selected,
+  .quick-links a.active,
+  .passes-link svg,
+  .event-meta svg,
+  .feature-tag svg,
+  .sample-meta svg {
+    color: var(--accent);
+  }
+  .topics a:after,
+  .topics .extra:after,
+  .steps .current span {
+    background: var(--accent);
+  }
+  .quick-links a + a::before,
+  .event-meta .venue-label {
+    background: #465b7e66;
+  }
+  .topics a.active:after,
+  .topics .extra.selected:after {
+    box-shadow: 0 0 16px #194fdb40;
+  }
+  .pop,
+  .toast {
+    background: #fffffff9;
+    border-color: var(--line);
+    color: var(--ink);
+    box-shadow: 0 14px 45px #0a26542c;
+  }
+  .pop strong {
+    color: var(--sub);
+  }
+  .pop button:hover,
+  .pop a.active,
+  .pop a:hover {
+    background: var(--ice);
+    color: var(--deep);
+  }
+  .text-link:hover,
+  .topics a:hover,
+  .topics .extra:hover,
+  .quick-links a:hover,
+  .footer-main nav a:hover,
+  .crumbs a:hover,
+  .passes-link:hover,
+  .discover-all:hover,
+  .wrap .link:hover,
+  .wrap .back-button:hover,
+  .wrap .account-action:hover,
+  .wrap .event-line:hover {
+    color: var(--deep);
+  }
+  .signin,
+  .cta,
+  .primary {
+    background: var(--cta);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 6px 22px #2465fa28;
+  }
+  .signin:hover,
+  .pop .signin:hover,
+  .cta:hover,
+  .primary:hover:not(:disabled) {
+    color: white;
+    background: linear-gradient(110deg, #1958e2, #1337ac);
+    box-shadow: 0 8px 26px #194fdb36;
+  }
+  .pop .signin svg {
+    color: inherit;
+  }
+
+  /* Featured images and category banners */
+  .spotlight,
+  .intro-banner,
+  .placeholder {
+    background: var(--ice);
+  }
+  .spotlight:after,
+  .intro-banner:before {
+    box-shadow: inset 0 0 0 1px #194fdb29;
+  }
+  .shade,
+  .summit-art + .shade {
+    background:
+      linear-gradient(
+        90deg,
+        #e2edff 1%,
+        #e2edfff7 21%,
+        #e2edffdd 33%,
+        #e2edff88 43%,
+        #e2edff25 51%,
+        transparent 59%
+      ),
+      linear-gradient(0deg, #030a1a80, transparent 36%);
+  }
+  .scene img:not(.summit-art) + .shade {
+    background:
+      linear-gradient(
+        90deg,
+        #e2edff 16%,
+        #e2edfff5 34%,
+        #e2edffbb 48%,
+        transparent 67%
+      ),
+      linear-gradient(0deg, #030a1a70, transparent 36%);
+  }
+  .scene h1,
+  .event-meta,
+  .event-meta dd {
+    color: var(--ink);
+  }
+  .feature-tag,
+  .sample-head h2 span {
+    background: var(--soft);
+    border-color: #194fdb35;
+    color: var(--accent);
+  }
+  .scene .glass.large,
+  .sample-controls .glass {
+    background: #f5f8ffaa;
+    color: var(--ink);
+    border-color: #465b7e66;
+  }
+  .scene .glass.large:hover,
+  .sample-controls .glass:hover {
+    background: var(--pane);
+    color: var(--accent);
+  }
+  .scene .glass.large.liked {
+    background: #fff1f4;
+    color: #c11b52;
+    border-color: #ef98b7;
+  }
+  .slide-controls button {
+    background: #172539ad;
+    color: white;
+  }
+  .slide-controls button:hover {
+    background: #183fcc;
+    color: white;
+  }
+  .steps span {
+    background: #ffffff99;
+  }
+  .intro-banner:after {
+    background: linear-gradient(
+      90deg,
+      #e2edff 0%,
+      #e2edff 36%,
+      #e2edffe8 49%,
+      #e2edff80 61%,
+      transparent 78%
+    );
+  }
+  .intro-banner p {
+    color: #253e69;
+  }
+  .crumbs {
+    color: var(--deep);
+  }
+  @media (min-width: 671px) and (max-width: 1000px) {
+    .shade,
+    .summit-art + .shade,
+    .scene img:not(.summit-art) + .shade {
+      background:
+        linear-gradient(
+          90deg,
+          #e2edff 16%,
+          #e2edfff5 35%,
+          #e2edffaf 50%,
+          transparent 71%
+        ),
+        linear-gradient(0deg, #030a1a70, transparent 36%);
+    }
+  }
+  @media (max-width: 670px) {
+    .shade,
+    .summit-art + .shade,
+    .scene img:not(.summit-art) + .shade {
+      background: linear-gradient(
+        0deg,
+        #e2edff 5%,
+        #e2edff 35%,
+        #e2edfff6 49%,
+        #e2edffab 56%,
+        #e2edff18 68%,
+        transparent 79%
+      );
+    }
+    .intro-banner:after {
+      background:
+        linear-gradient(90deg, #e2edff 7%, #e2edffcf 49%, #e2edff63 100%),
+        linear-gradient(0deg, #e2edffef 5%, #e2edff80 50%, transparent 92%);
+    }
+    .feature-tag {
+      background: #cfdefff2;
+    }
+    .slide-controls button {
+      background: #f5f8ffaa;
+      color: var(--ink);
+      border-color: #465b7e66;
+    }
+    .steps span {
+      background: #465b7e70;
+    }
+  }
+
+  /* Event cards, details and footer */
+  .event-card,
+  .sample-card,
+  .no-results {
+    background: var(--pane);
+    border-color: var(--line);
+    box-shadow: 0 8px 24px #081c4610;
+  }
+  .card-status,
+  .sample-cover {
+    border-color: var(--line);
+  }
+  .card-status .seats,
+  .sample-meta .seats,
+  .detail-timing strong,
+  .wrap .availability,
+  .wrap .stamp {
+    color: var(--success);
+  }
+  .sample-meta .closed,
+  .card-status .closed {
+    color: #99500a;
+  }
+  .sample-meta,
+  .footer-main nav,
+  .footer-main nav a,
+  .legal,
+  .single-description,
+  .details-content > p {
+    color: var(--sub);
+  }
+  .site-footer {
+    background: var(--pane);
+  }
+  @media (hover: hover) {
+    .event-card:hover,
+    .sample-card:hover,
+    .wrap .pass-list button:hover {
+      box-shadow:
+        0 15px 40px #1039871f,
+        0 0 24px #2465fa10;
+      border-color: #92b3f7;
+    }
+    .sample-card:hover .sample-meta > svg {
+      color: var(--accent);
+    }
+  }
+  .details-card,
+  .sample-page .preview-details {
+    background: var(--pane);
+  }
+  .sample-cover {
+    box-shadow: 0 12px 25px #0e2c601f;
+  }
+  .preview-info {
+    border-color: var(--accent);
+    background: linear-gradient(90deg, #e2edff, transparent);
+    color: var(--sub);
+  }
+  .preview-info strong {
+    color: var(--deep);
+  }
+  .poster,
+  .sample-art {
+    background: var(--ice);
+  }
+
+  /* Forms, personal accounts, staff, passes and dashboard */
+  .panel,
+  .admin-dialog,
+  dialog {
+    background: var(--pane);
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: var(--lift);
+  }
+  dialog::backdrop {
+    background: #0b245573;
+  }
+  .wrap .secondary,
+  .details-content .secondary {
+    color: var(--accent);
+    background: var(--wash);
+    border-color: #b8cdf5;
+  }
+  .wrap .secondary:hover,
+  .details-content .secondary:hover {
+    color: var(--deep);
+    background: var(--ice);
+    border-color: #749cf0;
+  }
+  .wrap input:not([type="checkbox"]),
+  .wrap select,
+  .wrap textarea,
+  .wrap .key textarea,
+  .key-value {
+    background: var(--wash);
+    color: var(--ink);
+    border-color: #b9cbed;
+  }
+  .wrap input::placeholder,
+  .wrap textarea::placeholder {
+    color: #56698a;
+  }
+  .wrap input:focus,
+  .wrap textarea:focus,
+  .wrap select:focus {
+    outline-color: var(--accent);
+    box-shadow: 0 0 0 4px #2465fa19;
+  }
+  .wrap .notice,
+  .notice {
+    background: #fff5e0;
+    color: #744305;
+  }
+  .wrap .danger,
+  .danger {
+    background: #ffeef1;
+    color: #9e1736;
+  }
+  .wrap .verified,
+  .verified {
+    background: #e3f7f0;
+    color: #06583f;
+  }
+  .verified p,
+  .wrap .verified p,
+  .wrap .notice p,
+  .wrap .danger p {
+    color: inherit;
+  }
+  .wrap .metrics div,
+  .admin-space .metrics div {
+    background: var(--wash);
+    border-color: var(--line);
+  }
+  .wrap .metrics div:last-child,
+  .admin-space .metrics div:last-child {
+    background: var(--cta);
+    color: white;
+  }
+  .wrap .person .avatar {
+    color: var(--deep);
+    background: var(--ice);
+  }
+  .wrap .admin-dialog .primary.warn {
+    background: #a33543;
+    box-shadow: none;
+  }
+  .wrap .admin-dialog .primary.warn:hover {
+    background: #892437;
+  }
+  .scanner video {
+    background: var(--ink);
+  }
+  .pass {
+    --rule: #d1ddf2;
+    --sub: #465b7e;
+    color: #081c46;
+    box-shadow: var(--lift);
+  }
+  .pass header {
+    background: #edf4ff;
+    border-color: #b8cdf5;
+  }
+  .wrap .pass .section-label,
+  .pass .section-label {
+    color: var(--accent);
+  }
+  .wrap .pass header .pass-details,
+  .pass header .pass-details,
+  .pass small {
+    color: var(--sub);
+  }
+}
